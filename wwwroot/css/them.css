@@ -1,0 +1,198 @@
+/* ─── Эстетичная тёмная тема (графит + приглушённый изумруд + рубин) ─── */
+
+body.dark-theme #boardCanvas { background: #121B19; }
+body.dark-theme {
+    --bg-color: #0B1110;
+    --card-bg: #121B19;
+    --border-color: rgba(148, 179, 168, 0.16);
+
+    --text-color: #E7ECEA;
+    --text-muted: #9AA9A3;
+
+    --primary-green: #34A87A;
+    --hover-green: #2B8F67;
+    --accent-red: #D9485F;
+}
+
+body.dark-theme .header-backdrop::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(11, 17, 16, 0.25) 0%,
+        rgba(11, 17, 16, 0.10) 45%,
+        #0B1110 100%
+    );
+}
+
+body.dark-theme .header-backdrop .header {
+    background: rgba(11, 17, 16, 0.36) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-theme .logo-text span,
+body.dark-theme .hero-content h1,
+body.dark-theme .section-title h2,
+body.dark-theme h3,
+body.dark-theme .step.active {
+    color: #F2F6F4 !important;
+}
+
+body.dark-theme .menu a {
+    color: #CFD8D4;
+}
+
+body.dark-theme .menu a:hover,
+body.dark-theme .menu a.active {
+    background-color: rgba(52, 168, 122, 0.14);
+    color: #6EE7B7;
+}
+
+body.dark-theme .lang-switch,
+body.dark-theme .theme-btn {
+    background: #172320;
+    border-color: rgba(148, 179, 168, 0.22);
+    color: #E7ECEA;
+}
+
+body.dark-theme .lang-switch.active {
+    background: #2B8F67;
+    border-color: #2B8F67;
+    color: #FFFFFF;
+}
+
+body.dark-theme .hero-card,
+body.dark-theme .holiday-card,
+body.dark-theme .audio-card,
+body.dark-theme .history-grid,
+body.dark-theme .gallery-grid,
+body.dark-theme footer {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-theme label {
+    color: #DCE4E0;
+}
+
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea {
+    background-color: #0E1514;
+    border-color: rgba(148, 179, 168, 0.24);
+    color: #F2F6F4;
+}
+
+body.dark-theme input::placeholder {
+    color: #788882;
+}
+
+body.dark-theme .btn,
+body.dark-theme .primary-button {
+    background-color: #1F7A57;
+    color: #FFFFFF;
+}
+
+body.dark-theme .btn:hover,
+body.dark-theme .primary-button:hover {
+    background-color: #27946A;
+}
+
+/* Нижние секции табло и источников */
+body.dark-theme #migration-board,
+body.dark-theme #sources-law-section {
+    color: #E7ECEA !important;
+}
+
+body.dark-theme #migration-board > div > div,
+body.dark-theme #sources-law-section > div,
+body.dark-theme #sources-law-section > div > div:last-child {
+    background: #121B19 !important;
+    border-color: rgba(148, 179, 168, 0.16) !important;
+    color: #E7ECEA !important;
+}
+
+body.dark-theme #migration-board thead tr,
+body.dark-theme #sources-law-section thead tr {
+    background: #182421 !important;
+}
+
+body.dark-theme #migration-board td,
+body.dark-theme #migration-board th,
+body.dark-theme #sources-law-section td,
+body.dark-theme #sources-law-section th {
+    border-color: rgba(148, 179, 168, 0.14) !important;
+    color: #E7ECEA !important;
+}
+
+/* Доработка табло, таблицы и скроллбара */
+body.dark-theme #migration-board > div:nth-of-type(3),
+body.dark-theme #migration-board > div:nth-of-type(4) {
+    background: #121B19 !important;
+    border-color: rgba(148, 179, 168, 0.16) !important;
+    color: #E7ECEA !important;
+}
+
+body.dark-theme #boardAvg,
+body.dark-theme #boardSum,
+body.dark-theme #boardMaxReg,
+body.dark-theme #boardChartTitle {
+    color: #E7ECEA !important;
+}
+
+body.dark-theme #boardSum {
+    color: #4ADE80 !important;
+}
+
+body.dark-theme #boardMaxReg {
+    color: #F87171 !important;
+}
+
+body.dark-theme #boardRows td {
+    background: transparent !important;
+    color: #DCE4E0 !important;
+    border-bottom-color: rgba(148, 179, 168, 0.12) !important;
+}
+
+body.dark-theme #boardRows tr:hover {
+    background: rgba(52, 168, 122, 0.08) !important;
+}
+
+body.dark-theme .scroll-box {
+    scrollbar-color: #2B8F67 #0E1514;
+    scrollbar-width: thin;
+}
+
+body.dark-theme .scroll-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+body.dark-theme .scroll-box::-webkit-scrollbar-track {
+    background: #0E1514;
+    border-radius: 8px;
+}
+
+body.dark-theme .scroll-box::-webkit-scrollbar-thumb {
+    background: #2B8F67;
+    border-radius: 8px;
+}
+
+body.dark-theme .content-img {
+    filter: brightness(0.86) contrast(1.04);
+}
+
+body.dark-theme .header-backdrop::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(11, 17, 16, 0.25) 0%,
+        rgba(11, 17, 16, 0.10) 45%,
+        #0B1110 100%
+    );
+}
+
+body.dark-theme .tj-editorial-hero .tj-editorial-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(11, 17, 16, 0.55) 0%,
+        rgba(11, 17, 16, 0.30) 48%,
+        #0B1110 100%
+    );
+}
+

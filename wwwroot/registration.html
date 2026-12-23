@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подача заявки и Регистрация — Миграционная служба РТ</title>
+    <link rel="icon" href="img/gerb.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/registartion.css">
+    <link rel="stylesheet" href="css/them.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="header-backdrop">
+    <header class="header">
+        <div class="logo">
+            <span class="tajik-crown">
+                <img src="img/gerb.png" alt="Логотип">
+            </span>
+            <div class="logo-text">
+                <span data-lang-key="service_title">Миграционная служба</span>
+                <small data-lang-key="service_sub">Республики Таджикистан</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" data-lang-key="m_home">Главная</a>
+            <a href="registration.html" class="active" data-lang-key="m_reg">Подача заявки</a>
+            <a href="application.html" data-lang-key="m_apps">Личный кабинет</a>
+        </nav>
+
+        <div class="header-controls">
+            <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Переключить тему">
+                <img src="svg/moon.svg" alt="Тема" id="theme-icon" width="18" height="18">
+            </button>
+            <button type="button" class="lang-switch active" data-lang="tj" onclick="setLanguage('tj')">TJ</button>
+            <button type="button" class="lang-switch" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+            <button type="button" class="lang-switch" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
+    </header>
+    </div>
+
+<div class="container">
+    <div class="card">
+        <div class="step-indicator">
+            <div class="step active" id="st1" data-lang-key="s1">1. Аккаунт заявителя</div>
+            <div class="step" id="st2" data-lang-key="s2">2. Данные для регистрации</div>
+        </div>
+
+        <!-- ФОРМА РЕГИСТРАЦИИ И ПОДАЧИ -->
+        <form id="appForm" onsubmit="processForm(event)">
+
+    <!-- Шаг 1: Создание учетной записи и личные данные -->
+    <div id="step1">
+        <h2 style="margin-bottom: 18px; color: var(--primary-green);" data-lang-key="acc_title">
+            Создание личного кабинета и данные заявителя
+        </h2>
+
+        <div class="form-group">
+            <label for="fullName" data-lang-key="lbl_fullname">ФИО полностью *</label>
+            <input type="text" id="fullName" placeholder="Абдухаликова Азиза Хасановна" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="birthDate" data-lang-key="lbl_birthDate">Дата рождения *</label>
+                <input type="date" id="birthDate" max="2012-12-31" required>
+            </div>
+            <div class="form-group">
+                <label for="inn" data-lang-key="lbl_inn">ИНН (9 цифр) *</label>
+                <input type="text" id="inn" inputmode="numeric" maxlength="9" pattern="\d{9}" data-lang-ph="ph_inn" placeholder="123456789" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="phone" data-lang-key="lbl_phone">Номер телефона *</label>
+                <input type="tel" id="phone" placeholder="+992 92 000 00 00" required>
+            </div>
+            <div class="form-group">
+                <label for="email" data-lang-key="lbl_email">Email адрес *</label>
+                <input type="email" id="email" placeholder="example@mail.tj" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password" data-lang-key="lbl_pass">Надёжный пароль *</label>
+            <input type="password" id="password" oninput="checkPasswordStrength()" placeholder="Минимум 8 символов: A-z, 0-9, !@#$" required>
+            <div id="passwordStrengthText" style="margin-top: 6px; font-size: 12px; color: #6b7280;">
+                Требования: от 8 символов, заглавная и строчная буквы, цифра, спецсимвол.
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="goToStep2()" data-lang-key="btn_next">
+            Далее к заявке ➔
+        </button>
+    </div>
+
+    <!-- Шаг 2: Место проживания, причина и данные миграционной заявки -->
+  <div id="step2" style="display: none;">
+        <h2 style="margin-bottom: 18px; color: var(--primary-green);" data-lang-key="app_title">
+            Оформление миграционной заявки
+        </h2>
+
+        <div class="form-group">
+            <label for="residencePlace" data-lang-key="lbl_residence">Место проживания (город, район или область РТ) *</label>
+            <input type="text"
+                   id="residencePlace"
+                   list="tjLocationsList"
+                   oninput="renderLocationSuggestions()"
+                   data-lang-ph="ph_residence"
+                   placeholder="Начните вводить: Худжанд, Душанбе, Согдийская, Бохтар, Куляб, Пенджикент..."
+                   required>
+            <datalist id="tjLocationsList"></datalist>
+            <div id="locationHints" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="migrationReason" data-lang-key="lbl_reason">Причина миграции / перемещения *</label>
+            <select id="migrationReason" required>
+                <option value="" data-lang-key="opt_reason_empty">Выберите причину...</option>
+                <option value="Трудовая деятельность (по контракту / патенту)" data-lang-key="reason_work">Трудовая деятельность (по контракту / патенту)</option>
+                <option value="Обучение / стажировка / научный обмен" data-lang-key="reason_study">Обучение / стажировка / научный обмен</option>
+                <option value="Воссоединение семьи" data-lang-key="reason_family">Воссоединение семьи</option>
+                <option value="Заключение брака / семейные обстоятельства" data-lang-key="reason_marriage">Заключение брака / семейные обстоятельства</option>
+                <option value="Репатриация / возвращение на историческую Родину" data-lang-key="reason_repatriation">Репатриация / возвращение на историческую Родину</option>
+                <option value="Медицинское обследование и лечение" data-lang-key="reason_medical">Медицинское обследование и лечение</option>
+                <option value="Предпринимательство / бизнес / инвестиции" data-lang-key="reason_business">Предпринимательство / бизнес / инвестиции</option>
+                <option value="Служебная командировка / профессиональная деятельность" data-lang-key="reason_trip">Служебная командировка / профессиональная деятельность</option>
+                <option value="Туризм / культурный или частный визит" data-lang-key="reason_tourism">Туризм / культурный или частный визит</option>
+                <option value="Экологические или вынужденные обстоятельства" data-lang-key="reason_emergency">Экологические или вынужденные обстоятельства</option>
+                <option value="Иная законная причина" data-lang-key="reason_other">Иная законная причина</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="passport" data-lang-key="lbl_passport">Серия и номер паспорта *</label>
+                <input type="text" id="passport" data-lang-ph="ph_passport" placeholder="A0000000" required>
+            </div>
+            <div class="form-group">
+                <label for="serviceType" data-lang-key="lbl_service">Вид услуги *</label>
+                <select id="serviceType" required>
+                    <option value="Временная регистрация" data-lang-key="srv_temp">Временная регистрация</option>
+                    <option value="Учет трудовой деятельности" data-lang-key="srv_work">Учет трудовой деятельности</option>
+                    <option value="Визовое продление" data-lang-key="srv_visa">Визовое продление</option>
+                    <option value="Оформление статуса переселенца / репатрианта" data-lang-key="srv_resettler">Оформление статуса переселенца / репатрианта</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="region" data-lang-key="lbl_region">Регион оформления / пребывания *</label>
+            <select id="region" required>
+                <option value="г. Душанбе" data-lang-key="reg_dushanbe">г. Душанбе</option>
+                <option value="Согдийская область" data-lang-key="reg_sughd">Согдийская область</option>
+                <option value="Хатлонская область" data-lang-key="reg_khatlon">Хатлонская область</option>
+                <option value="РРП (Районы республиканского подчинения)" data-lang-key="reg_rrp">РРП (Районы республиканского подчинения)</option>
+                <option value="ГБАО (Горно-Бадахшанская автономная область)" data-lang-key="reg_gbao">ГБАО (Горно-Бадахшанская автономная область)</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn" style="background: var(--text-muted);" onclick="goToStep1()" data-lang-key="btn_back">
+                ◄ Назад
+            </button>
+            <button type="submit" id="submitRegBtn" class="btn btn-red" data-lang-key="btn_submit">
+                Зарегистрироваться и отправить ➔
+            </button>
+        </div>
+    </div>
+
+</form>
+
+        <!-- Сообщение об ошибке или успехе -->
+        <div id="regFeedback" style="display: none; margin-top: 18px; padding: 14px; border-radius: 10px; font-size: 14px; line-height: 1.5;"></div>
+    </div>
+</div>
+
+<script src="js/registration.js"></script>
+<script src="js/them.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "img"
+		},
+		{
+			"path": "js"
+		},
+		{
+			"path": "css"
+		},
+		{
+			"path": "mp3"
+		},
+		{
+			"path": "sql"
+		},
+		{
+			"path": "."
+		}
+	]
+}

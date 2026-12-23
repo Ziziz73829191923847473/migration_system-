@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миграционная служба Республики Таджикистан</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/gerb.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/them.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ШАПКА САЙТА + ГЕРОЙ -->
+<div class="header-backdrop">
+    <header class="header">
+         <div class="logo">
+            <span class="tajik-crown">
+                <img src="img/gerb.png" alt="Логотип">
+            </span>
+            <div class="logo-text">
+                <span data-lang-key="service_title">Миграционная служба</span>
+                <small data-lang-key="service_sub">Республики Таджикистан</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="active" data-lang-key="menu_main">Главная</a>
+            <a href="#history" data-lang-key="menu_history">История</a>
+            <a href="#holidays" data-lang-key="menu_holidays">Праздники</a>
+            <a href="#gallery" data-lang-key="menu_gallery">Галерея</a>
+            <a href="#anthem" data-lang-key="menu_anthem">Гимн</a>
+            <a href="registration.html" class="nav-btn" data-lang-key="menu_register">Подача заявки</a>
+            <a href="application.html" data-lang-key="menu_apps">Заявки</a>
+        </nav>
+
+        <div class="header-controls">
+           <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Переключить тему">
+             <img src="svg/moon.svg" alt="Тема" id="theme-icon" width="18" height="18">
+            </button>
+            <button type="button" class="lang-switch active" data-lang="tj" onclick="setLanguage('tj')">TJ</button>
+            <button type="button" class="lang-switch" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+            <button type="button" class="lang-switch" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
+    </header>
+
+    <section class="tj-editorial-hero">
+         <div class="tj-editorial-overlay"></div>
+
+        <div class="tj-editorial-center">
+            <p class="subtitle" data-lang-key="hero_subtitle">СИСТЕМАИ ИТТИЛООТИИ ДАВЛАТӢ</p>
+            <h1 class="tj-giant-word" data-lang-key="hero_giant">ТОҶИКИСТОН</h1>
+            <p class="description tj-editorial-desc" data-lang-key="hero_desc">
+                Портали расмии иттилоотии хизмати муҳоҷират. Дар ин ҷо шумо метавонед бо таърих, қонунгузорӣ ва фарҳанги Ҷумҳурии Тоҷикистон шинос шавед.
+            </p>
+            <a href="registration.html" class="tj-pill-btn" data-lang-key="btn_apply">
+                ДИДАН / ПЕШНИҲОД
+            </a>
+        </div>
+
+        <div class="tj-editorial-side">PAMIR · TJ</div>
+    </section>
+</div>
+
+<main>
+
+   
+
+    <!-- ИСТОРИЯ -->
+    <section id="history">
+        <div class="section-title">
+            <p data-lang-key="sec_history_sub">ВЕЛИКОЕ НАСЛЕДИЕ</p>
+            <h2 data-lang-key="sec_history_title">История и Культура</h2>
+        </div>
+
+        <div class="history-grid">
+            <div class="history-text">
+                <h3 style="margin-bottom: 15px; color: var(--primary-green);" data-lang-key="hist_h3">
+                    Древняя земля, великие цивилизации и современный Таджикистан
+                </h3>
+
+                <div class="scroll-box" data-lang-key="hist_text" style="
+                    max-height: 240px;
+                    overflow-y: auto;
+                    padding-right: 15px;
+                    border-left: 3px solid var(--accent-red);
+                    padding-left: 15px;
+                    margin-bottom: 15px;
+                    font-size: 14px;
+                    line-height: 1.6;
+                ">
+                    <p style="margin-bottom: 12px;">
+                        Таджикистан — страна с глубокими историческими корнями и богатейшим культурным наследием. На этих землях процветали древнейшие государственные образования и цивилизации Центральной Азии: Согдиана, Бактрия, Хорезм и Маргиана. Проходящий через эту территорию Великий шелковый путь способствовал культурному и экономическому обмену между Востоком и Западом.
+                    </p>
+                    <p style="margin-bottom: 12px;">
+                        Особое место занимает эпоха правления династии Саманидов (IX–X века) — золотой век науки, литературы и архитектуры. В этот период сформировался классический таджикский язык и закладывались основы национальной идентичности. Бухара и Самарканд стали крупнейшими мировыми центрами науки, где творили Абу Али ибн Сина (Авиценна), Абуабдулло Рудаки, Фирдоуси и Аль-Бируни.
+                    </p>
+                    <p style="margin-bottom: 12px;">
+                        Сквозь века и иноземные завоевания таджикский народ сумел сохранить свой язык, самобытную культуру и традиции. В XX веке была образована Таджикская ССР, заложившая основу современной индустрии, науки и образования.
+                    </p>
+                    <p>
+                        9 сентября 1991 года была провозглашена независимость Республики Таджикистан. Сегодня суверенный Таджикистан — это динамично развивающееся государство, сочетающее глубокое историческое наследие с современными электронными и цифровыми технологиями.
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <img src="img/history2.jpg" alt="История" class="content-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРАЗДНИКИ -->
+    <section id="holidays">
+        <div class="section-title">
+            <p data-lang-key="sec_holidays_sub">КАЛЕНДАРЬ</p>
+            <h2 data-lang-key="sec_holidays_title">Государственные Праздники</h2>
+        </div>
+
+        <div class="holidays-grid">
+            <div class="holiday-card">
+                <div class="holiday-day">01 Янв</div>
+                <h3 data-lang-key="h1_title">Новый Год</h3>
+                <p data-lang-key="h1_desc">Традиционный государственный праздник начала года.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">08 Мар</div>
+                <h3 data-lang-key="h7_title">День матери</h3>
+                <p data-lang-key="h7_desc">Официально отмечается в один день с Международным женским днем для почитания женщин и матерей.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">21-24 Мар</div>
+                <h3 data-lang-key="h2_title">Международный Навруз</h3>
+                <p data-lang-key="h2_desc">Праздник весеннего равноденствия и обновления природы.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">09 Мая</div>
+                <h3 data-lang-key="h3_title">День Победы</h3>
+                <p data-lang-key="h3_desc">День памяти и почести героев Великой Отечественной Войны.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">27 Июн</div>
+                <h3 data-lang-key="h4_title">День Национального Единства</h3>
+                <p data-lang-key="h4_desc">Праздник мира и согласия таджикского народа.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">09 Сен</div>
+                <h3 data-lang-key="h5_title">День Независимости</h3>
+                <p data-lang-key="h5_desc">Главный государственный праздник суверенного Таджикистана.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">10 Окт</div>
+                <h3 data-lang-key="h8_title">День фалака</h3>
+                <p data-lang-key="h8_desc">Праздник традиционного таджикского музыкального жанра и культурного наследия.</p>
+            </div>
+            <div class="holiday-card">
+                <div class="holiday-day">06 Ноя</div>
+                <h3 data-lang-key="h6_title">День Конституции</h3>
+                <p data-lang-key="h6_desc">День принятия основного закона Республики Таджикистан.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГИМН -->
+    <section id="anthem">
+        <div class="section-title">
+            <p data-lang-key="sec_anthem_sub">СИМВОЛИКА</p>
+            <h2 data-lang-key="sec_anthem_title">Национальный Гимн</h2>
+        </div>
+
+        <div class="audio-card">
+            <audio controls style="width: 100%; margin-bottom: 20px;">
+                <source src="mp3\Eng subs].m4a" type="audio/mp4">
+            </audio>
+            <p style="font-style: italic;">
+               Диёри арҷуманди мо,<br>
+                Ба бахти мо сари азизи ту баланд бод,<br>
+                Саодати ту, давлати ту бегазанд бод.<br>
+                Зи дурии замонаҳо расидаем,<br>
+                Ба зери парчами ту саф кашидаем,<br>
+                кашидаем<br><br>
+                Зинда бош эй Ватан,<br>
+                Тоҷикистони озоди ман!<br><br>
+                Барои нангу номи мо<br>
+                Ту аз умеди рафтагони мо нишонаӣ,<br>
+                Ту баҳри ворисон ҷаҳони ҷовидонаӣ,<br>
+                Хазон намерасад ба навбаҳори ту,<br>
+                Ки мазраи вафо бувад канори ту,<br>
+                канори ту<br><br>
+                Зинда бош эй Ватан,<br>
+                Тоҷикистони озоди ман!<br><br>
+                Ту модари ягонаӣ,<br>
+                Бақои ту бувад бақои хонадони мо,<br>
+                Мароми ту бувад мароми ҷисму ҷони мо,<br>
+                Зи ту саодати абад насиби мост,<br>
+                Ту ҳастиву ҳама ҷаҳон ҳабиби мост,<br>
+                ҳабиби мост,<br>
+                Зинда бош эй Ватан,<br>
+                Тоҷикистони озоди ман!
+            </p>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery">
+        <div class="section-title">
+            <p data-lang-key="sec_gallery_sub">ЖЕМЧУЖИНА ЦЕНТРАЛЬНОЙ АЗИИ</p>
+            <h2 data-lang-key="sec_gallery_title">Галерея</h2>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="img/dushanbe.jpg" class="content-img" alt="Душанбе">
+            <img src="img/pamir.jpg" class="content-img" alt="Памир">
+            <img src="img/iscandarkql.png" class="content-img" alt="Искандеркуль">
+        </div>
+    </section>
+
+    <!-- ТАБЛО МИГРАЦИОННОЙ ГРАФИКИ -->
+    <section id="migration-board" style="max-width:1160px;margin:24px auto;font-family:Arial,sans-serif;color:#1f2937;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+                <h2 style="margin:0;font-size:22px;">Табло миграционной графики (РТ)</h2>
+                <small style="color:#6b7280;">Сгенерированные демонстрационные показатели по годам, регионам и направлениям</small>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="boardYear" onchange="updateBoard()" style="padding:7px 10px;border-radius:6px;border:1px solid #cbd5e1;">
+                    <option value="all">Все годы (2021–2025)</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                </select>
+
+                <select id="boardRegion" onchange="updateBoard()" style="padding:7px 10px;border-radius:6px;border:1px solid #cbd5e1;">
+                    <option value="all">Все регионы</option>
+                    <option value="Согдийская обл.">Согдийская обл.</option>
+                    <option value="Хатлонская обл.">Хатлонская обл.</option>
+                    <option value="г. Душанбе">г. Душанбе</option>
+                    <option value="РРП">РРП</option>
+                    <option value="ГБАО">ГБАО</option>
+                </select>
+
+                <select id="boardFlow" onchange="updateBoard()" style="padding:7px 10px;border-radius:6px;border:1px solid #cbd5e1;">
+                    <option value="all">Все потоки</option>
+                    <option value="Трудовая">Трудовая</option>
+                    <option value="Внутренняя">Внутренняя</option>
+                    <option value="Возвратная">Возвратная</option>
+                </select>
+
+                <button type="button" onclick="toggleChartType()" id="chartTypeBtn" style="padding:7px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">
+                    График: Столбцы
+                </button>
+
+                <button type="button" onclick="seedBoardData()" style="padding:7px 12px;border-radius:6px;border:none;background:#1f6f54;color:#fff;cursor:pointer;">
+                    Новые данные
+                </button>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+            <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;">
+                <div style="font-size:12px;color:#6b7280;">Всего по выборке</div>
+                <div id="boardSum" style="font-size:24px;font-weight:700;color:#1f6f54;margin-top:4px;">0</div>
+            </div>
+            <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;">
+                <div style="font-size:12px;color:#6b7280;">Среднее на запись</div>
+                <div id="boardAvg" style="font-size:24px;font-weight:700;color:#111827;margin-top:4px;">0</div>
+            </div>
+            <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;">
+                <div style="font-size:12px;color:#6b7280;">Максимум по региону</div>
+                <div id="boardMaxReg" style="font-size:18px;font-weight:700;color:#c84b31;margin-top:6px;">—</div>
+            </div>
+            <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;">
+                <div style="font-size:12px;color:#6b7280;">Тип данных</div>
+                <div style="font-size:14px;font-weight:700;color:#92400e;margin-top:8px;">Сгенерированный тест</div>
+            </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:14px;">
+            <div id="boardChartTitle" style="font-weight:700;margin-bottom:10px;">Показатели по регионам</div>
+            <canvas id="boardCanvas" width="1100" height="300" style="width:100%;height:300px;display:block;"></canvas>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead>
+                    <tr style="background:#f8fafc;text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Год</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Регион</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Поток</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Значение</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Доля</th>
+                    </tr>
+                </thead>
+                <tbody id="boardRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ИСТОЧНИКИ ДАННЫХ И ПОИСКОВИК ПО ТЕЗИСАМ -->
+    <section id="sources-law-section" style="max-width:1160px;margin:24px auto;font-family:Arial,sans-serif;color:#1f2937;">
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                <div>
+                    <h2 style="margin:0;font-size:21px;">Источники данных и нормативная база</h2>
+                    <small style="color:#6b7280;">Прозрачность происхождения показателей и разграничение тестовых/открытых данных</small>
+                </div>
+                <button type="button" onclick="loadPySources()" style="padding:6px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;">
+                    Обновить источники
+                </button>
+            </div>
+
+            <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#374151;">
+                Система носит информационно-аналитический характер, не заменяет государственные реестры и не собирает закрытые персональные данные. Показатели на графиках выше сформированы как <b>демонстрационный набор</b>, а справочные материалы опираются на открытые государственные ресурсы Республики Таджикистан.
+            </p>
+
+            <div id="pySourcesStatus" style="font-size:12px;color:#6b7280;margin-bottom:10px;"></div>
+
+            <div style="overflow-x:auto;margin-bottom:16px;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead>
+                        <tr style="background:#f8fafc;text-align:left;">
+                            <th style="padding:10px;border-bottom:1px solid #e5e7eb;">Источник</th>
+                            <th style="padding:10px;border-bottom:1px solid #e5e7eb;">Назначение</th>
+                            <th style="padding:10px;border-bottom:1px solid #e5e7eb;">Дата</th>
+                            <th style="padding:10px;border-bottom:1px solid #e5e7eb;">Ссылка</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pySourcesBody"></tbody>
+                </table>
+            </div>
+
+            <!-- ПОИСКОВИК ПО ТЕЗИСАМ -->
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <label for="lawSearchInput" style="font-weight:700;font-size:14px;">Поиск по тезисам нормативной базы и отчёта</label>
+                    <span id="lawSearchCount" style="font-size:12px;color:#6b7280;">Найдено: 4</span>
+                </div>
+
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                    <input id="lawSearchInput"
+                           type="text"
+                           placeholder="Поиск по тезисам: миграция, квота, персональные данные, статистика..."
+                           oninput="filterLawNotes()"
+                           onkeydown="if(event.key==='Enter'){ event.preventDefault(); filterLawNotes(); }"
+                           style="flex:1;min-width:220px;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:14px;outline:none;" />
+                    <button type="button"
+                            onclick="filterLawNotes()"
+                            style="padding:9px 14px;border-radius:8px;border:none;background:#1f6f54;color:#fff;font-size:13px;cursor:pointer;">
+                        Найти
+                    </button>
+                    <button type="button"
+                            onclick="clearLawSearch()"
+                            style="padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#374151;font-size:13px;cursor:pointer;">
+                        Очистить
+                    </button>
+                </div>
+
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+                    <button type="button" onclick="setLawQuery('миграция')" style="padding:4px 10px;border-radius:999px;border:1px solid #d1d5db;background:#fff;font-size:12px;cursor:pointer;">миграция</button>
+                    <button type="button" onclick="setLawQuery('квота')" style="padding:4px 10px;border-radius:999px;border:1px solid #d1d5db;background:#fff;font-size:12px;cursor:pointer;">квота</button>
+                    <button type="button" onclick="setLawQuery('персональные данные')" style="padding:4px 10px;border-radius:999px;border:1px solid #d1d5db;background:#fff;font-size:12px;cursor:pointer;">персональные данные</button>
+                    <button type="button" onclick="setLawQuery('статистика')" style="padding:4px 10px;border-radius:999px;border:1px solid #d1d5db;background:#fff;font-size:12px;cursor:pointer;">статистика</button>
+                </div>
+
+                <ul id="lawNotesList" style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#334155;"></ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ФУТЕР С КОНТАКТАМИ -->
+<footer>
+    <div class="footer-container">
+        <div>
+            <h3 style="color: var(--primary-green); margin-bottom: 12px;" data-lang-key="service_title">Миграционная служба</h3>
+            <p style="color: var(--text-muted); font-size: 14px;" data-lang-key="footer_about">
+                Государственная информационная система учета миграции Министерства внутренних дел Республики Таджикистан.
+            </p>
+        </div>
+        <div class="footer-contacts">
+            <h4 style="margin-bottom: 12px;" data-lang-key="footer_contacts">Контакты</h4>
+            <p>📍 г. Душанбе, ул. Л. Толстого, 5</p>
+            <p>📞 +992 (37) 221-00-00</p>
+            <p>📞 +992 (37) 221-12-12 (Горячая линия)</p>
+        </div>
+        <div class="footer-contacts">
+            <h4 style="margin-bottom: 12px;" data-lang-key="footer_info">Информация</h4>
+            <p>✉️ info@migration.tj</p>
+            <p>✉️ support@migration.tj</p>
+            <p>🕒 Пн - Пт: 08:00 - 17:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Миграционная служба Республики Таджикистан. Все права защищены.</p>
+    </div>
+</footer>
+
+<!-- СКРИПТЫ ТЕМЫ И ЯЗЫКОВ -->
+ <script src="js/etc.js"></script>
+<script src="js/main.js"></script>
+<script src="js/them.js"></script>
+
+</body>
+</html>

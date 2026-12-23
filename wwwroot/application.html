@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Мои заявки</title>
+    <link rel="stylesheet" href="css/application.css">
+    <link rel="icon" href="img/gerb.png" type="image/x-icon">
+</head>
+<body>
+
+<header>
+    <div class="logo-text">
+        <span>Миграционная служба РТ</span>
+    </div>
+    <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="registration.html">Подача заявки</a>
+        <a href="application.html" class="active">Личный кабинет</a>
+        <button id="logoutBtn" class="btn-logout">Выйти</button>
+    </nav>
+</header>
+
+<div class="dashboard-grid">
+    <!-- Левая колонка: Профиль и Заявки -->
+    <div>
+        <div class="card" id="profileCard">
+            <h2>Профиль Заявителя</h2>
+            <p id="userName" style="color: var(--text-muted); margin-top: 5px;">Загрузка данных...</p>
+        </div>
+
+        <div class="card">
+            <h2>Мои Заявки и Уведомления</h2>
+            <div id="appList">
+                <!-- Сюда подгружаются заявки из LocalStorage -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка: AI-Помощник -->
+    <div>
+        <div class="card">
+            <h3 style="color: var(--primary-green); margin-bottom: 10px;">🤖 AI-Консультант</h3>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 15px;">Задайте любой вопрос по миграционному учету и правилам пребывания.</p>
+            
+            <div class="chat-box">
+                <div class="chat-messages" id="chatMsgs">
+                    <div class="msg bot">Ассалому алейкум! Я ваш онлайн-помощник. Чем могу помочь по поводу вашей заявки или документов?</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInp" placeholder="Напишите вопрос...">
+                    <button onclick="sendMsg()">➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/application.js"></script>
+<script>
+    (function () {
+        const chatMsgs = document.getElementById("chatMsgs");
+        const chatInp = document.getElementById("chatInp");
+        if (!chatMsgs || !chatInp) return;
+
+        function formatBotMessage(text) {
+            const cleaned = String(text || "")
+                .replace(/<\/?Краткий вывод>/gi, "")
+                .replace(/\*\*/g, "");
+
+            const escaped = cleaned
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            return escaped
+                .replace(
+                    /(https?:\/\/[^\s<]+)/g,
+                    '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#0b57d0;text-decoration:underline;">$1</a>'
+                )
+                .replace(/\n/g, "<br>");
+        }
+
+        function appendMessage(role, text) {
+            const div = document.createElement("div");
+            div.className = role === "user" ? "msg user" : "msg bot";
+            div.style.whiteSpace = "pre-line";
+
+            if (role === "bot") {
+                div.innerHTML = formatBotMessage(text);
+            } else {
+                div.textContent = text;
+            }
+
+            chatMsgs.appendChild(div);
+            chatMsgs.scrollTop = chatMsgs.scrollHeight;
+            return div;
+        }
+
+        window.sendMsg = async function () {
+            const question = chatInp.value.trim();
+            if (!question) {
+                chatInp.focus();
+                return;
+            }
+
+            appendMessage("user", question);
+            chatInp.value = "";
+            chatInp.disabled = true;
+
+            const loadingEl = appendMessage("bot", "Анализирую вопрос по закону и формирую вывод...");
+
+            try {
+                const res = await fetch("/api/py/law-ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    loadingEl.textContent = data.error || "Не удалось получить ответ от помощника.";
+                    return;
+                }
+
+                loadingEl.innerHTML = formatBotMessage(data.answer || "Ответ пуст.");
+            } catch (err) {
+                loadingEl.textContent =
+                    "Нет связи с сервисом ИИ. Проверьте, что запущены node server.js (порт 3000) и python law_assistant.py (порт 5050).";
+            } finally {
+                chatInp.disabled = false;
+                chatInp.focus();
+            }
+        };
+
+        chatInp.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                window.sendMsg();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
